@@ -964,5 +964,27 @@
     "title": "项目状态（2026 年 10 月）：开源，社区驱动。",
     "body": "托管服务 plugged.in 正在迁移到一个单独开发的新平台。迁移完成后，plugged.in 将不再由本仓库运行。代码将继续以当前许可证开源，欢迎社区继续推进：欢迎提交 issue、pull request、fork 以及新的维护者，自托管仍受支持。切换日期将在此公布。切换时，当前服务将迁移至 v1.plugged.in，并在那里持续运行至 2026 年 12 月 31 日。",
     "link": "这意味着什么"
+  },
+  "waitlist": {
+    "eyebrow": "SpaceGoat · 抢先体验",
+    "title": "加入候补名单",
+    "description": "成为 SpaceGoat 首批测试用户。试点开放时我们会与您联系。",
+    "form": {
+      "name": "姓名",
+      "email": "电子邮件",
+      "submit": "加入候补名单",
+      "submitting": "提交中…",
+      "privacy": "我们仅使用您的电子邮件就试点事宜与您联系。",
+      "privacyLink": "隐私政策"
+    },
+    "success": {
+      "title": "您已加入名单！",
+      "body": "首批测试开放时我们会给您发送电子邮件。"
+    },
+    "errors": {
+      "invalid": "请输入有效的姓名和电子邮件。",
+      "rate_limited": "尝试次数过多，请稍后再试。",
+      "server": "出现错误，请重试。"
+    }
   }
 }

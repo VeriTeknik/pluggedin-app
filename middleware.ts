@@ -143,6 +143,7 @@ export async function middleware(request: NextRequest) {
     '/legal/disclaimer',
     '/legal/privacy-policy',
     '/legal/terms-of-service',
+    '/waitlist',
     '/cli/authorize'
   ];
 
