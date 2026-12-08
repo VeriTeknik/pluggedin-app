@@ -24,7 +24,7 @@ describe('joinWaitlist', () => {
     expect(res).toEqual({ success: true });
     expect(values).toHaveBeenCalledWith({ name: 'Ada', email: 'ada@example.com', locale: 'tr' });
     expect(onConflictDoNothing).toHaveBeenCalled();
-    expect(check).toHaveBeenCalledWith('waitlist:ip:1.2.3.4', 5, 3600);
+    expect(check).toHaveBeenCalledWith('waitlist:ip:10.0.0.1', 5, 3600);
   });
 
   it('rejects invalid email without touching rate limit or db', async () => {

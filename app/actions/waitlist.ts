@@ -39,8 +39,10 @@ export async function joinWaitlist(data: WaitlistFormData): Promise<WaitlistResu
 
     // 5 sign-ups per hour per IP
     const headersList = await headers();
+    // Rightmost XFF entry is the one our proxy (Traefik) appended; the leftmost
+    // is client-supplied and spoofable. Same rule as lib/rate-limiter.ts.
     const forwarded = headersList.get('x-forwarded-for');
-    const ip = forwarded?.split(',')[0]?.trim() || headersList.get('x-real-ip')?.trim() || null;
+    const ip = forwarded?.split(',').at(-1)?.trim() || headersList.get('x-real-ip')?.trim() || null;
     const userAgent = headersList.get('user-agent') || 'unknown-ua';
     const rateKey = ip ? `waitlist:ip:${ip}` : `waitlist:ua:${userAgent}`;
     const rateCheck = await rateLimiter.check(rateKey, 5, 3600);
@@ -58,7 +60,10 @@ export async function joinWaitlist(data: WaitlistFormData): Promise<WaitlistResu
 
     return { success: true };
   } catch (error) {
-    console.error('Error joining waitlist:', error);
+    // Drizzle errors embed query params (name, email) — log only the PG code.
+    const code = (error as { code?: string; cause?: { code?: string } })?.cause?.code
+      ?? (error as { code?: string })?.code;
+    console.error('Error joining waitlist', { code: code ?? 'unknown' });
     return { success: false, error: 'server' };
   }
 }
