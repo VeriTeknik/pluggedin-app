@@ -997,5 +997,27 @@
     "title": "Proje durumu (Ekim 2026): açık kaynak, topluluk odaklı.",
     "body": "Barındırılan servis olan plugged.in, ayrı olarak geliştirilen yeni bir platforma taşınıyor. Bu taşınmanın ardından plugged.in artık bu depodan çalışmayacak. Kod mevcut lisansıyla açık kaynak olarak kalıyor ve topluluk onu sürdürmekte özgür: issue'lar, pull request'ler, fork'lar ve yeni bakımcılar memnuniyetle karşılanır; kendi sunucunuzda barındırma desteklenmeye devam ediyor. Geçiş tarihi burada duyurulacak. Geçişle birlikte mevcut servis v1.plugged.in adresine taşınacak ve orada 31 Aralık 2026'ya kadar çalışmaya devam edecek.",
     "link": "Bu ne anlama geliyor"
+  },
+  "waitlist": {
+    "eyebrow": "SpaceGoat · erken erişim",
+    "title": "Bekleme listesine katılın",
+    "description": "SpaceGoat'un ilk test grubunda yer alın. Pilot açıldığında sizinle iletişime geçeceğiz.",
+    "form": {
+      "name": "Ad Soyad",
+      "email": "E-posta",
+      "submit": "Listeye katıl",
+      "submitting": "Gönderiliyor…",
+      "privacy": "E-postanızı yalnızca pilotla ilgili sizinle iletişim kurmak için kullanırız.",
+      "privacyLink": "Gizlilik politikası"
+    },
+    "success": {
+      "title": "Listedesiniz!",
+      "body": "İlk test grubu açıldığında size e-posta göndereceğiz."
+    },
+    "errors": {
+      "invalid": "Lütfen geçerli bir ad ve e-posta girin.",
+      "rate_limited": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
+      "server": "Bir hata oluştu. Lütfen tekrar deneyin."
+    }
   }
 }

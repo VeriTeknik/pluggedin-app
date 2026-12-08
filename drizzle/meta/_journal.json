@@ -736,6 +736,13 @@
       "when": 1788375468335,
       "tag": "0104_name_duplicate_default_hubs",
       "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1796707484073,
+      "tag": "0105_waitlist",
+      "breakpoints": true
     }
   ]
 }

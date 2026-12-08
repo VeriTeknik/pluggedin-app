@@ -3879,3 +3879,17 @@ export const oauthRefreshTokensTable = pgTable(
     oauthRefreshExpiresAtIdx: index('oauth_refresh_expires_at_idx').on(table.expires_at),
   })
 );
+
+/**
+ * Waitlist sign-ups (public /waitlist page). Email is stored lowercased;
+ * duplicates are ignored so the endpoint never reveals who is already listed.
+ */
+export const waitlistTable = pgTable('waitlist', {
+  uuid: uuid('uuid').primaryKey().defaultRandom(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique('waitlist_email_unique'),
+  locale: text('locale'),
+  created_at: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});

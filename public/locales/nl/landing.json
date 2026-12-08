@@ -1014,5 +1014,27 @@
     "title": "Projectstatus (oktober 2026): open source, gedreven door de community.",
     "body": "plugged.in, de gehoste dienst, verhuist naar een nieuw, afzonderlijk ontwikkeld platform. Na die verhuizing draait plugged.in niet langer op deze repository. De code blijft open source onder de huidige licentie en de community is welkom om het voort te zetten: issues, pull requests, forks en nieuwe maintainers zijn welkom, en self-hosting blijft ondersteund. De overstapdatum wordt hier aangekondigd. Bij de overstap verhuist de huidige dienst naar v1.plugged.in en blijft daar draaien tot 31 december 2026.",
     "link": "Wat dit betekent"
+  },
+  "waitlist": {
+    "eyebrow": "SpaceGoat · vroege toegang",
+    "title": "Schrijf je in voor de wachtlijst",
+    "description": "Hoor bij de eerste testgroep van SpaceGoat. We nemen contact op zodra de pilot start.",
+    "form": {
+      "name": "Naam",
+      "email": "E-mail",
+      "submit": "Inschrijven",
+      "submitting": "Bezig met verzenden…",
+      "privacy": "We gebruiken je e-mail alleen om contact met je op te nemen over de pilot.",
+      "privacyLink": "Privacybeleid"
+    },
+    "success": {
+      "title": "Je staat op de lijst!",
+      "body": "We mailen je zodra de eerste testgroep opent."
+    },
+    "errors": {
+      "invalid": "Voer een geldige naam en e-mail in.",
+      "rate_limited": "Te veel pogingen. Probeer het later opnieuw.",
+      "server": "Er ging iets mis. Probeer het opnieuw."
+    }
   }
 }
