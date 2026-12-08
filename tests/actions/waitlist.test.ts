@@ -23,7 +23,8 @@ describe('joinWaitlist', () => {
     const res = await joinWaitlist({ name: '  Ada ', email: ' Ada@Example.COM ', locale: 'tr' });
     expect(res).toEqual({ success: true });
     expect(values).toHaveBeenCalledWith({ name: 'Ada', email: 'ada@example.com', locale: 'tr' });
-    expect(onConflictDoNothing).toHaveBeenCalled();
+    const { waitlistTable } = await import('@/db/schema');
+    expect(onConflictDoNothing).toHaveBeenCalledWith({ target: waitlistTable.email });
     expect(check).toHaveBeenCalledWith('waitlist:ip:10.0.0.1', 5, 3600);
   });
 

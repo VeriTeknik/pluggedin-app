@@ -16,12 +16,12 @@ export default function WaitlistPage() {
   const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [done, setDone] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setError(null);
+    setErrorKey(null);
     try {
       const formData = new FormData(formRef.current!);
       const result = await joinWaitlist({
@@ -33,17 +33,17 @@ export default function WaitlistPage() {
       if (result.success) {
         setDone(true);
       } else {
-        setError(t(`waitlist.errors.${result.error}`));
+        setErrorKey(`waitlist.errors.${result.error}`);
       }
     } catch {
-      setError(t('waitlist.errors.server'));
+      setErrorKey('waitlist.errors.server');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-6">
+    <main lang={i18n.resolvedLanguage} className="flex min-h-screen items-center justify-center bg-background p-6">
       <Card className="w-full max-w-md">
         <CardHeader>
           <p className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-500">
@@ -60,7 +60,7 @@ export default function WaitlistPage() {
               <p className="text-sm text-muted-foreground">{t('waitlist.success.body')}</p>
             </div>
           ) : (
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+            <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">{t('waitlist.form.name')}</Label>
                 <Input id="name" name="name" required maxLength={100} autoComplete="name" />
@@ -73,9 +73,9 @@ export default function WaitlistPage() {
               <div className="hidden" aria-hidden="true">
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" />
               </div>
-              {error && (
+              {errorKey && (
                 <p role="alert" className="text-sm text-destructive">
-                  {error}
+                  {t(errorKey)}
                 </p>
               )}
               <Button type="submit" className="w-full" disabled={isSubmitting}>
